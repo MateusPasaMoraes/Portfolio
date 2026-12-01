@@ -1,36 +1,55 @@
-<section>
-    <div class="container">
-        <h1 id="titulo">Seja muito bem-vindo neste site!</h1>
-        <p id="intro">
-            Aqui você adiciona uma resenha que sirva de apresentação para seu aplicativo web.
-            <a href="contatos" target="_blank">clique aqui.</a>
-        </p> 
-        <h2>
-            Informações que você poderá encontrar neste site
-        </h2>
-        <p>   
-           <strong>Adicione uma história fictícia sobre o site:</strong> Com o propósito de facilitar o acesso da história do site.
-           Adicione informações sobre você e outras coisas que façam às pessoas querer ler essa seção.
-        </p>
-        <p>
-            <strong>Curiosidades:</strong> Para facilitar informações sobre suas curiosidades e outras informações 
-            relevantes.
-        </p>
-        <p>
-            <strong>Outras informações:</strong> Outras informações de interesse geral, poderão ser disponibilizada através desta seção.
-        </p>
-        <p>
-            Fique atento às publicações peiodicas deste site para ficar por dentro das informações mais relevantes nesta comunidade.
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure 
-            dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
-            non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur 
-            adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis 
-            nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit 
-            in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in 
-            culpa qui officia deserunt mollit anim id est laborum. Duis aute irure dolor in reprehenderit osçsdadsfonosdnfnoidsfgnpsdf
-            in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in 
-            culpa qui officia deserunt mollit anim id est laborum sd´pppfpkgok dçfsgmpm çpfogp sdfgdfg sdfgsdfgsdf.
+<%@ page contentType="text/html" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%-- CabeÃ§alho e rodapÃ© entram automaticamente (include-prelude e include-coda no web.xml). --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+
+<section class="capa">
+    <div class="wrap">
+        <h1 class="capa__titulo">Projetos, notÃ­cias e artigos da turma de InformÃ¡tica do IFC Videira.</h1>
+        <p class="capa__texto">
+            Um portfÃ³lio feito na disciplina de ProgramaÃ§Ã£o I. Aqui ficam os projetos
+            desenvolvidos pela turma e as publicaÃ§Ãµes da comunidade.
         </p>
     </div>
 </section>
+
+<div class="wrap">
+<nav class="indice" aria-label="Neste site">
+    <a class="indice__item" href="${ctx}/postagens">
+        <span class="indice__nome">NotÃ­cias e artigos</span>
+        <span class="indice__fio" aria-hidden="true"></span>
+        <span class="indice__desc">O que a comunidade publicou</span>
+    </a>
+    <a class="indice__item" href="${ctx}/home">
+        <span class="indice__nome">Sobre o site</span>
+        <span class="indice__fio" aria-hidden="true"></span>
+        <span class="indice__desc">Como o projeto funciona</span>
+    </a>
+    <a class="indice__item" href="${ctx}/contatos">
+        <span class="indice__nome">Contatos</span>
+        <span class="indice__fio" aria-hidden="true"></span>
+        <span class="indice__desc">Como falar com a gente</span>
+    </a>
+    <c:choose>
+        <c:when test="${not empty sessionScope.usuarioLogado}">
+            <a class="indice__item" href="${ctx}/listaProjeto">
+                <span class="indice__nome">Projetos</span>
+                <span class="indice__fio" aria-hidden="true"></span>
+                <span class="indice__desc">Cadastre e edite seus projetos</span>
+            </a>
+            <a class="indice__item" href="${ctx}/minhasPostagens">
+                <span class="indice__nome">Minhas postagens</span>
+                <span class="indice__fio" aria-hidden="true"></span>
+                <span class="indice__desc">Escreva e gerencie suas publicaÃ§Ãµes</span>
+            </a>
+        </c:when>
+        <c:otherwise>
+            <a class="indice__item" href="${ctx}/login">
+                <span class="indice__nome">Entrar</span>
+                <span class="indice__fio" aria-hidden="true"></span>
+                <span class="indice__desc">Para publicar e cadastrar projetos</span>
+            </a>
+        </c:otherwise>
+    </c:choose>
+</nav>
+</div>

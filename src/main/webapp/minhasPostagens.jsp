@@ -1,67 +1,71 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@ page import="java.util.List" %>
-<%@ page import="java.text.SimpleDateFormat" %>
-<%@ page import="model.Postagem" %>
-
+<%@ page contentType="text/html" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<c:set var="tituloPagina" value="Minhas postagens" scope="request" />
+<fmt:setLocale value="pt_BR" />
 <jsp:include page="header.jsp" />
 
-<div class="container">
-    <h1>Minhas postagens</h1>
-    <% if (session.getAttribute("successMessage") != null) { %>
-        <div class="alert alert-success"><%= session.getAttribute("successMessage") %></div>
-        <% session.removeAttribute("successMessage"); %>
-    <% } %>
-    <a class="btn btn-primary mb-3" href="novaPostagem">Nova postagem</a>
-    <% List<Postagem> postagens = (List<Postagem>) request.getAttribute("postagens"); %>
-    <% if (postagens == null || postagens.isEmpty()) { %>
-        <div class="alert alert-info">Você ainda não possui postagens.</div>
-    <% } else { %>
-        <table class="table table-bordered table-striped">
-            <thead>
-            	<tr>
-            		<th>Título</th>
-            		<th>Data</th>
-            		<th>Status</th>
-            		<th>Ações</th>
-            	</tr>
-            </thead>
-            <tbody>
-            <% for (Postagem postagem : postagens) { %>
-                <tr>
-                    <td><%= postagem.getTitulo() %></td>
-                    <td><%= new SimpleDateFormat("dd/MM/yyyy HH:mm").format(postagem.getDataPublicacao()) %></td>
-                    <td><%= postagem.getStatus() %></td>
-                    <td>
-                        <a class="btn btn-sm btn-primary" href="editarPostagem?id=<%= postagem.getId() %>">Editar</a>
-                        <form id="formExcluirPostagem<%= postagem.getId() %>" action="excluirPostagem" method="post" class="d-inline">
-                            <input type="hidden" name="id" value="<%= postagem.getId() %>">
-                            <button class="btn btn-sm btn-danger" type="button" onclick="confirmDeletePostagem(<%= postagem.getId() %>)">Excluir</button>
-                        </form>
-                    </td>
-                </tr>
-            <% } %>
-            </tbody>
-        </table>
-    <% } %>
+<div class="wrap pagina">
+    <div class="pagina__topo">
+        <div>
+            <h1 class="pagina__titulo">Minhas postagens</h1>
+            <p class="pagina__desc">Edite ou exclua o que você já publicou.</p>
+        </div>
+        <a class="btn btn--primario" href="novaPostagem">Nova postagem</a>
+    </div>
+
+    <jsp:include page="mensagens.jsp" />
+
+    <c:choose>
+        <c:when test="${empty postagens}">
+            <div class="vazio">
+                <h2>Você ainda não publicou nada</h2>
+                <p>Suas publicações aparecem aqui e também em Notícias e artigos.</p>
+                <a class="btn btn--primario" href="novaPostagem">Escrever postagem</a>
+            </div>
+        </c:when>
+        <c:otherwise>
+            <div class="caixa">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th scope="col">Título</th>
+                            <th scope="col">Publicada em</th>
+                            <th scope="col">Status</th>
+                            <th scope="col"><span class="somente-leitor">Ações</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <c:forEach var="postagem" items="${postagens}">
+                            <tr>
+                                <td class="tabela__titulo">${fn:escapeXml(postagem.titulo)}</td>
+                                <td class="tabela__data"><fmt:formatDate value="${postagem.dataPublicacao}" pattern="dd/MM/yyyy 'às' HH:mm" /></td>
+                                <td><span class="status status--${fn:toLowerCase(fn:escapeXml(postagem.status))}">${fn:escapeXml(fn:toLowerCase(postagem.status))}</span></td>
+                                <td class="tabela__acoes">
+                                    <a class="btn btn--secundario btn--pequeno" href="editarPostagem?id=${postagem.id}">Editar</a>
+                                    <form id="formExcluirPostagem${postagem.id}" action="excluirPostagem" method="post">
+                                        <input type="hidden" name="id" value="${postagem.id}">
+                                        <button class="btn btn--perigo-suave btn--pequeno" type="button" onclick="confirmDeletePostagem(${postagem.id})">Excluir</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </c:forEach>
+                    </tbody>
+                </table>
+            </div>
+        </c:otherwise>
+    </c:choose>
 </div>
 
-<div class="modal fade" id="confirmDeletePostagemModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeletePostagemModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="confirmDeletePostagemModalLabel">Confirmar exclusão</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-            </div>
-            <div class="modal-body">
-                Tem certeza de que deseja excluir esta postagem?
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-danger" id="confirmDeletePostagemButton">Excluir</button>
-            </div>
-        </div>
+<dialog class="dialogo" id="confirmDeletePostagemModal" aria-labelledby="tituloExcluirPostagem">
+    <h2 id="tituloExcluirPostagem">Excluir esta postagem?</h2>
+    <p>Ela some de Notícias e artigos e não dá para desfazer.</p>
+    <div class="dialogo__acoes">
+        <button class="btn btn--secundario" type="button" data-fechar>Cancelar</button>
+        <button class="btn btn--perigo" type="button" id="confirmDeletePostagemButton">Excluir</button>
     </div>
-</div>
+</dialog>
 
 <script src="assets/js/confirmacao.js"></script>
 <jsp:include page="footer.jsp" />

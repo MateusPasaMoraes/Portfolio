@@ -1,17 +1,9 @@
-
-<%@ page contentType="text/html; charset=UTF-8" %>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Erro interno</title>
-</head>
-<body>
-    <h1>Ops! Ocorreu um problema.</h1>
-    <p>Não foi possível processar sua solicitação.</p>
-    <p>Tente novamente mais tarde.</p>
-    <a href="${pageContext.request.contextPath}/">
-        Voltar ao início
-    </a>
-</body>
-</html>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%-- Cabeçalho e rodapé entram automaticamente (jsp-property-group de /WEB-INF/* no web.xml). --%>
+<div class="wrap erro">
+    <h1 class="erro__titulo">Algo deu errado do nosso lado</h1>
+    <p class="erro__texto">Não foi possível concluir o que você pediu. Tente de novo em instantes. Se o problema continuar, avise quem cuida do site.</p>
+    <div class="acoes">
+        <a class="btn btn--primario" href="${pageContext.request.contextPath}/">Voltar ao início</a>
+    </div>
+</div>

@@ -1,10 +1,21 @@
-<footer>
-    <div class="container">
-        <div class="container-fluid">         
-           Site criado por SEU NOME COMPLETO para a disciplina ProgramaÁ„o I do Ensino MÈdio Integrado - Inform·tica do Instituto Federal Catarinense - Campus Videira.<br>
-           Todos os direitos reservados &copy; 2026
-        </div>
-    </div>
-</footer>
-</body>
+<%@ page pageEncoding="UTF-8" %>
+        </main>
+
+        <footer class="rodape">
+            <div class="wrap rodape__miolo">
+                <div>
+                    <p class="rodape__marca">Portf√≥lio</p>
+                    <p>
+                        Site criado por SEU NOME COMPLETO para a disciplina Programa√ß√£o I do Ensino M√©dio Integrado
+                        em Inform√°tica do Instituto Federal Catarinense, Campus Videira.
+                    </p>
+                </div>
+                <ul class="rodape__links">
+                    <li><a href="${pageContext.request.contextPath}/postagens">Not√≠cias e artigos</a></li>
+                    <li><a href="${pageContext.request.contextPath}/contatos">Contatos</a></li>
+                </ul>
+                <p class="rodape__direitos">Todos os direitos reservados &copy; 2026</p>
+            </div>
+        </footer>
+    </body>
 </html>

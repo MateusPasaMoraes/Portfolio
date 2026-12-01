@@ -1,27 +1,34 @@
+/* Confirmação de exclusão com <dialog> nativo (não depende de Bootstrap). */
+
 function confirmDelete(id) {
-    const url = 'excluirProjeto?id=' + id;  // url que será afetada pela ação
-    const action = "excluir";  // Define a ação
+    var dialogo = document.getElementById('confirmDeleteModal');
+    var confirmar = document.getElementById('confirmDeleteButton');
 
-    // Mostra o texto que irá aparecer no modal de confirmação
-    document.getElementById('confirmDeleteButton').textContent = `Confirmar`;
-
-    // Link de ação para excluir o projeto
-    const confirmBtn = document.getElementById('confirmDeleteButton');
-    confirmBtn.setAttribute('onclick', 'window.location.href = "' + url + '"');
-
-    // Exibe o modal
-    const modal = new bootstrap.Modal(document.getElementById('confirmDeleteModal'));
-    modal.show();
+    // Link que executa a exclusão do projeto
+    confirmar.setAttribute('href', 'excluirProjeto?id=' + encodeURIComponent(id));
+    dialogo.showModal();
 }
 
 function confirmDeletePostagem(id) {
-    const form = document.getElementById('formExcluirPostagem' + id);
-    const confirmBtn = document.getElementById('confirmDeletePostagemButton');
+    var dialogo = document.getElementById('confirmDeletePostagemModal');
+    var formulario = document.getElementById('formExcluirPostagem' + id);
+    var confirmar = document.getElementById('confirmDeletePostagemButton');
 
-    confirmBtn.onclick = function () {
-        form.submit();
+    confirmar.onclick = function () {
+        formulario.submit();
     };
-
-    const modal = new bootstrap.Modal(document.getElementById('confirmDeletePostagemModal'));
-    modal.show();
+    dialogo.showModal();
 }
+
+document.addEventListener('click', function (e) {
+    // Botões "Cancelar"
+    var fechar = e.target.closest('[data-fechar]');
+    if (fechar) {
+        fechar.closest('dialog').close();
+        return;
+    }
+    // Clique no fundo escurecido
+    if (e.target.tagName === 'DIALOG') {
+        e.target.close();
+    }
+});
