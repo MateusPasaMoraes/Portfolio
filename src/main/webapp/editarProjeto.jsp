@@ -1,42 +1,36 @@
-<%@ page contentType="text/html" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<c:set var="tituloPagina" value="Editar projeto" scope="request" />
-<jsp:include page="header.jsp" />
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<jsp:include page = "header.jsp" />
+<div class="container">
+    <h1 class="pagina-titulo">Edição de Projetos</h1>
+    <form class="form-card" action="editarProjeto" method="post">
+         <input type="hidden" id="id" name="id" value="<%= request.getAttribute("id") %>">
+        <div class="mb-3">
+            <label class="form-label" for="titulo">Título</label>
+            <input type="text" class="form-control" id="titulo" name="titulo" value="<% out.print(request.getAttribute("titulo")); %>">
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label" for="descricao">Descrição</label>
+            <textarea class="form-control" id="descricao" name="descricao" rows="3" ><% out.print(request.getAttribute("descricao")); %></textarea>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label" for="link">Link</label>
+            <input class="form-control" id="link" name="link" value="<% out.print(request.getAttribute("link")); %>">
+        </div>
+        
+         <div class="mb-3">
+            <label class="form-label" for="tecnologias">Tecnologias</label>
+            <input class="form-control" id="tecnologias" name="tecnologias" value="<% out.print(request.getAttribute("tecnologias")); %>">
+        </div>
+        
+         <div class="mb-3">
+            <label class="form-label" for="data">Data</label>
+            <input class="form-control" id="data" name="data" value="<% out.print(request.getAttribute("data_criacao")); %>">
+         </div>
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a class="btn btn-secondary" href="listaProjeto">Cancelar</a>
 
-<div class="wrap pagina">
-    <div class="pagina__topo">
-        <h1 class="pagina__titulo">Editar projeto</h1>
-    </div>
-
-    <form class="form form--largo" action="editarProjeto" method="post">
-        <input type="hidden" id="id" name="id" value="${fn:escapeXml(id)}">
-        <div class="campo">
-            <label class="campo__rotulo" for="titulo">Título</label>
-            <input class="controle" type="text" id="titulo" name="titulo" maxlength="100" value="${fn:escapeXml(titulo)}" required>
-        </div>
-        <div class="campo">
-            <label class="campo__rotulo" for="descricao">Descrição</label>
-            <textarea class="controle" id="descricao" name="descricao" rows="4" required>${fn:escapeXml(descricao)}</textarea>
-        </div>
-        <div class="campo">
-            <label class="campo__rotulo" for="link">Link</label>
-            <input class="controle" type="text" inputmode="url" id="link" name="link" maxlength="250" value="${fn:escapeXml(link)}" required>
-        </div>
-        <div class="campo">
-            <label class="campo__rotulo" for="tecnologias">Tecnologias</label>
-            <input class="controle" type="text" id="tecnologias" name="tecnologias" maxlength="250" value="${fn:escapeXml(tecnologias)}" required aria-describedby="dica-tec">
-            <span class="campo__dica" id="dica-tec">Separe com vírgulas.</span>
-        </div>
-        <div class="campo">
-            <label class="campo__rotulo" for="data">Data</label>
-            <input class="controle" type="text" id="data" name="data" maxlength="10" value="${fn:escapeXml(data_criacao)}" placeholder="dd/mm/aaaa" required>
-        </div>
-        <div class="acoes">
-            <button class="btn btn--primario" type="submit">Salvar alterações</button>
-            <a class="btn btn--secundario" href="listaProjeto">Cancelar</a>
-        </div>
     </form>
 </div>
-
-<jsp:include page="footer.jsp" />
+<jsp:include page = "footer.jsp" />

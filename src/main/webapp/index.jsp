@@ -1,55 +1,73 @@
-<%@ page contentType="text/html" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%-- Cabeçalho e rodapé entram automaticamente (include-prelude e include-coda no web.xml). --%>
-<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
-<section class="capa">
-    <div class="wrap">
-        <h1 class="capa__titulo">Projetos, notícias e artigos da turma de Informática do IFC Videira.</h1>
-        <p class="capa__texto">
-            Um portfólio feito na disciplina de Programação I. Aqui ficam os projetos
-            desenvolvidos pela turma e as publicações da comunidade.
-        </p>
+<div class="container livre">
+
+    <section class="janela janela-hero" aria-labelledby="titulo">
+        <h2 class="janela-barra">Início</h2>
+        <div class="janela-corpo">
+            <div class="row align-items-center g-4">
+                <div class="col-md-8">
+                    <h1 id="titulo">Seja muito bem&#8209;vindo neste site!</h1>
+                    <p class="lead">
+                        Um espaço para estudar, compartilhar projetos e acompanhar as novidades do mundo
+                        da informática: programação, banco de dados, redes e muito mais.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a class="btn btn-destaque btn-lg" href="postagens">Ver notícias e artigos</a>
+                        <a class="btn btn-contorno btn-lg" href="contatos">Fale conosco</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <img class="hero-imagem" src="assets/img/cursos.png"
+                         alt="Logotipo do portfólio" width="200" height="200">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <h2>Assuntos que você encontra neste site</h2>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <article class="janela inativa h-100">
+                <h3 class="janela-barra">Programação</h3>
+                <div class="janela-corpo">
+                    <span class="icone" aria-hidden="true">💻</span>
+                    <p>Algoritmos, lógica e linguagens como Java, JavaScript e Python: é assim que uma ideia vira um programa que funciona.</p>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="janela inativa h-100">
+                <h3 class="janela-barra">Banco de dados</h3>
+                <div class="janela-corpo">
+                    <span class="icone" aria-hidden="true">🗄️</span>
+                    <p>Os dados de um sistema ficam organizados em tabelas. Com a linguagem SQL é possível consultar, inserir e atualizar tudo isso.</p>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="janela inativa h-100">
+                <h3 class="janela-barra">Redes e internet</h3>
+                <div class="janela-corpo">
+                    <span class="icone" aria-hidden="true">🌐</span>
+                    <p>Computadores conversam por meio de protocolos como HTTP e TCP/IP. É assim que uma página chega até o seu navegador.</p>
+                </div>
+            </article>
+        </div>
     </div>
-</section>
 
-<div class="wrap">
-<nav class="indice" aria-label="Neste site">
-    <a class="indice__item" href="${ctx}/postagens">
-        <span class="indice__nome">Notícias e artigos</span>
-        <span class="indice__fio" aria-hidden="true"></span>
-        <span class="indice__desc">O que a comunidade publicou</span>
-    </a>
-    <a class="indice__item" href="${ctx}/home">
-        <span class="indice__nome">Sobre o site</span>
-        <span class="indice__fio" aria-hidden="true"></span>
-        <span class="indice__desc">Como o projeto funciona</span>
-    </a>
-    <a class="indice__item" href="${ctx}/contatos">
-        <span class="indice__nome">Contatos</span>
-        <span class="indice__fio" aria-hidden="true"></span>
-        <span class="indice__desc">Como falar com a gente</span>
-    </a>
-    <c:choose>
-        <c:when test="${not empty sessionScope.usuarioLogado}">
-            <a class="indice__item" href="${ctx}/listaProjeto">
-                <span class="indice__nome">Projetos</span>
-                <span class="indice__fio" aria-hidden="true"></span>
-                <span class="indice__desc">Cadastre e edite seus projetos</span>
-            </a>
-            <a class="indice__item" href="${ctx}/minhasPostagens">
-                <span class="indice__nome">Minhas postagens</span>
-                <span class="indice__fio" aria-hidden="true"></span>
-                <span class="indice__desc">Escreva e gerencie suas publicações</span>
-            </a>
-        </c:when>
-        <c:otherwise>
-            <a class="indice__item" href="${ctx}/login">
-                <span class="indice__nome">Entrar</span>
-                <span class="indice__fio" aria-hidden="true"></span>
-                <span class="indice__desc">Para publicar e cadastrar projetos</span>
-            </a>
-        </c:otherwise>
-    </c:choose>
-</nav>
+    <section class="janela inativa" aria-labelledby="sobre">
+        <h2 class="janela-barra" id="sobre">Sobre a informática</h2>
+        <div class="janela-corpo">
+            <p>
+                A informática está presente em quase tudo o que fazemos: no celular, no banco, na escola e até nos eletrodomésticos. Por trás de cada aplicativo existe um conjunto de programas, dados e equipamentos trabalhando juntos.
+            </p>
+            <p>
+                Neste site você encontra projetos desenvolvidos pelos alunos, além de notícias e artigos sobre tecnologia. Use o menu para navegar e fique à vontade para ler, aprender e compartilhar.
+            </p>
+        </div>
+    </section>
+
 </div>
+

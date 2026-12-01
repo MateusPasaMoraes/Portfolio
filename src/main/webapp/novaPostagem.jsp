@@ -1,32 +1,22 @@
-<%@ page contentType="text/html" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<c:set var="tituloPagina" value="Nova postagem" scope="request" />
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <jsp:include page="header.jsp" />
-
-<div class="wrap pagina">
-    <div class="pagina__topo">
-        <h1 class="pagina__titulo">Nova postagem</h1>
-    </div>
-
-    <form class="form form--largo" action="novaPostagem" method="post" enctype="multipart/form-data">
-        <div class="campo">
-            <label class="campo__rotulo" for="titulo">Título</label>
-            <input class="controle" type="text" id="titulo" name="titulo" maxlength="180" required>
+<div class="container">
+    <h1 class="pagina-titulo">Nova postagem</h1>
+    <form class="form-card" action="novaPostagem" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label" for="titulo">Título</label>
+            <input class="form-control" type="text" id="titulo" name="titulo" maxlength="180" required>
         </div>
-        <div class="campo">
-            <label class="campo__rotulo" for="conteudo">Conteúdo</label>
-            <textarea class="controle" id="conteudo" name="conteudo" rows="10" required></textarea>
+        <div class="mb-3">
+            <label class="form-label" for="conteudo">Conteúdo</label>
+            <textarea class="form-control" id="conteudo" name="conteudo" rows="8" required></textarea>
         </div>
-        <div class="campo">
-            <label class="campo__rotulo" for="imagem">Imagem</label>
-            <input class="controle" type="file" id="imagem" name="imagem" accept=".jpg,.jpeg,.png,.gif" aria-describedby="dica-imagem">
-            <span class="campo__dica" id="dica-imagem">Opcional. Formatos JPG, PNG ou GIF.</span>
+        <div class="mb-3">
+            <label class="form-label" for="imagem">Imagem (JPG, PNG ou GIF)</label>
+            <input class="form-control" type="file" id="imagem" name="imagem" accept=".jpg,.jpeg,.png,.gif">
         </div>
-        <div class="acoes">
-            <button class="btn btn--primario" type="submit">Publicar</button>
-            <a class="btn btn--secundario" href="minhasPostagens">Cancelar</a>
-        </div>
+        <button class="btn btn-primary" type="submit">Publicar</button>
+        <a class="btn btn-secondary" href="minhasPostagens">Cancelar</a>
     </form>
 </div>
-
 <jsp:include page="footer.jsp" />

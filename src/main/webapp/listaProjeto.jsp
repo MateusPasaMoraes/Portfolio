@@ -1,82 +1,79 @@
-<%@ page contentType="text/html" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<c:set var="tituloPagina" value="Projetos" scope="request" />
+<%@ page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page import="java.util.List"%>
+<%@ page import="java.util.ArrayList"%>
+<%@ page import="model.Projeto"%>
 <jsp:include page="header.jsp" />
 
-<div class="wrap pagina">
-    <div class="pagina__topo">
-        <div>
-            <h1 class="pagina__titulo">Projetos cadastrados</h1>
-            <p class="pagina__desc">Os trabalhos da turma, com link e tecnologias usadas.</p>
+<div class="container">
+    <% if (session.getAttribute("successMessage") != null) { %>
+        <div class="alert alert-success">
+            <%= session.getAttribute("successMessage") %>
+            <% session.removeAttribute("successMessage"); %>
         </div>
-        <a class="btn btn--primario" href="cadastroProjeto">Novo projeto</a>
+    <% } %>
+    
+    <% if (session.getAttribute("errorMessage") != null) { %>
+        <div class="alert alert-danger">
+            <%= session.getAttribute("errorMessage") %>
+            <% session.removeAttribute("errorMessage"); %>
+        </div>
+    <% } %>
+
+    <h1 class="pagina-titulo">Lista de Projetos Cadastrados</h1>
+    <div class="tabela-wrapper table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr class="align-middle">
+                <th scope="col">Id</th>
+                <th scope="col">Titulo</th>
+                <th scope="col">Descrição</th>
+                <th class="text-center" scope="col">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%  
+                 if (request.getAttribute("listarProjeto") != null) {
+                    List<?> listaprojt = (List<?>) request.getAttribute("listarProjeto");
+                    for (int i = 0; i < listaprojt.size(); i++) {
+                        Projeto projeto = (Projeto) listaprojt.get(i);
+            %>
+            <tr>
+                <td scope="row"><%= projeto.getId() %></td>
+                <td scope="row"><%= projeto.getTitulo() %></td>
+                <td scope="row"><%= projeto.getDescricao() %></td>
+                <td class="text-center" scope="row">
+                    <a class="btn btn-sm btn-primary" href="selecaoProjeto?id=<%= projeto.getId() %>">Editar</a>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="confirmDelete(<%= projeto.getId() %>)">Excluir</button>
+                </td>
+            </tr>
+            <%        
+                    }
+                }
+            %>  
+        </tbody>
+    </table>
     </div>
-
-    <jsp:include page="mensagens.jsp" />
-
-    <c:choose>
-        <c:when test="${empty listarProjeto}">
-            <div class="vazio">
-                <h2>Nenhum projeto cadastrado</h2>
-                <p>Cadastre o primeiro com título, descrição, link e tecnologias.</p>
-                <a class="btn btn--primario" href="cadastroProjeto">Cadastrar projeto</a>
-            </div>
-        </c:when>
-        <c:otherwise>
-            <ul class="caixa projetos">
-                <c:forEach var="projeto" items="${listarProjeto}">
-                    <c:choose>
-                        <c:when test="${fn:startsWith(projeto.link, 'http://') or fn:startsWith(projeto.link, 'https://')}">
-                            <c:set var="destino" value="${projeto.link}" />
-                        </c:when>
-                        <c:otherwise>
-                            <c:set var="destino" value="https://${projeto.link}" />
-                        </c:otherwise>
-                    </c:choose>
-
-                    <li class="projeto">
-                        <div>
-                            <h2 class="projeto__titulo">${fn:escapeXml(projeto.titulo)}</h2>
-                            <p class="projeto__desc">${fn:escapeXml(projeto.descricao)}</p>
-
-                            <ul class="projeto__tecnologias" aria-label="Tecnologias">
-                                <c:forEach var="tecnologia" items="${fn:split(projeto.tecnologias, ',')}">
-                                    <c:if test="${not empty fn:trim(tecnologia)}">
-                                        <li>${fn:escapeXml(fn:trim(tecnologia))}</li>
-                                    </c:if>
-                                </c:forEach>
-                            </ul>
-
-                            <div class="projeto__rodape">
-                                <c:if test="${not empty projeto.link}">
-                                    <a class="projeto__link" href="${fn:escapeXml(destino)}" target="_blank" rel="noopener noreferrer">${fn:escapeXml(projeto.link)}</a>
-                                </c:if>
-                                <c:if test="${not empty projeto.data_criacao}">
-                                    <span>Criado em ${fn:escapeXml(projeto.data_criacao)}</span>
-                                </c:if>
-                            </div>
-                        </div>
-
-                        <div class="projeto__acoes">
-                            <a class="btn btn--secundario btn--pequeno" href="selecaoProjeto?id=${projeto.id}">Editar</a>
-                            <button class="btn btn--perigo-suave btn--pequeno" type="button" onclick="confirmDelete(${projeto.id})">Excluir</button>
-                        </div>
-                    </li>
-                </c:forEach>
-            </ul>
-        </c:otherwise>
-    </c:choose>
 </div>
 
-<dialog class="dialogo" id="confirmDeleteModal" aria-labelledby="tituloExcluirProjeto">
-    <h2 id="tituloExcluirProjeto">Excluir este projeto?</h2>
-    <p>Essa ação não pode ser desfeita.</p>
-    <div class="dialogo__acoes">
-        <button class="btn btn--secundario" type="button" data-fechar>Cancelar</button>
-        <a class="btn btn--perigo" id="confirmDeleteButton" href="#">Excluir</a>
+<!-- Modal de Confirmação de Exclusão -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmDeleteModalLabel">Confirmar Exclusão</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+            </div>
+            <div class="modal-body">
+                Tem certeza de que deseja excluir este projeto?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteButton">Excluir</button>
+            </div>
+        </div>
     </div>
-</dialog>
+</div>
 
 <script src="assets/js/confirmacao.js"></script>
 <jsp:include page="footer.jsp" />

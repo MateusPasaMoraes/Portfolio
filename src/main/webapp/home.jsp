@@ -1,36 +1,20 @@
-<%@ page contentType="text/html" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<c:set var="tituloPagina" value="Sobre o site" scope="request" />
-<jsp:include page="header.jsp" />
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 
-<div class="wrap pagina">
-    <div class="pagina__topo">
-        <h1 class="pagina__titulo">Sobre o site</h1>
-    </div>
-
-    <div class="leitura">
-        <p class="leitura__abertura">
-            Este portfólio nasceu na disciplina de Programação I do Ensino Médio Integrado em Informática
-            do IFC Campus Videira. Ele reúne os projetos da turma e um mural de notícias e artigos.
-        </p>
-
-        <section class="leitura__bloco">
-            <h2>O que você encontra aqui</h2>
-            <ul class="lista-simples">
-                <li><strong>Notícias e artigos</strong><span>Publicações escritas por quem tem conta no site, abertas para todo mundo ler.</span></li>
-                <li><strong>Projetos</strong><span>Cadastro dos trabalhos com descrição, link, tecnologias e data. Disponível depois de entrar.</span></li>
-                <li><strong>Minhas postagens</strong><span>Você escreve, edita e exclui suas próprias publicações.</span></li>
-            </ul>
-        </section>
-
-        <section class="leitura__bloco">
-            <h2>Sobre quem fez</h2>
+<jsp:include page="header.jsp"/>
+    <div class="container">
+        <h1 class="pagina-titulo">Home</h1>
+        <div class="texto-pagina">
             <p>
-                Conte aqui quem você é, o que gosta de programar e o que quer aprender nos próximos meses.
-                Troque este parágrafo pelo seu texto.
+                Informática é a área que cuida do tratamento automático da informação, reunindo computadores, programas e redes. O nome vem da junção de "informação" e "automática", e hoje ela faz parte do trabalho, dos estudos e da vida cotidiana.
             </p>
-        </section>
+            <p>
+                Um computador é formado por duas partes que dependem uma da outra: o hardware, que são os componentes físicos como processador, memória, disco e placa-mãe, e o software, que são os programas que dizem ao hardware o que fazer, como o sistema operacional, o navegador e os aplicativos.
+            </p>
+            <p>
+                Quem trabalha com informática também precisa pensar em segurança. Senhas fortes, atualizações em dia, cópias de segurança (backups) e cuidado com links desconhecidos são hábitos simples que evitam muitos problemas.
+            </p>
+        </div>
     </div>
-</div>
 
-<jsp:include page="footer.jsp" />
+
+<jsp:include page="footer.jsp"/>

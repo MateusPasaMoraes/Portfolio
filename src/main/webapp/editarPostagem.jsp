@@ -1,39 +1,25 @@
-<%@ page contentType="text/html" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<c:set var="tituloPagina" value="Editar postagem" scope="request" />
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page import="model.Postagem" %>
+<% Postagem postagem = (Postagem) request.getAttribute("postagem"); %>
 <jsp:include page="header.jsp" />
-
-<div class="wrap pagina">
-    <div class="pagina__topo">
-        <h1 class="pagina__titulo">Editar postagem</h1>
-    </div>
-
-    <form class="form form--largo" action="editarPostagem" method="post" enctype="multipart/form-data">
-        <input type="hidden" name="id" value="${postagem.id}">
-        <div class="campo">
-            <label class="campo__rotulo" for="titulo">Título</label>
-            <input class="controle" type="text" id="titulo" name="titulo" maxlength="180" value="${fn:escapeXml(postagem.titulo)}" required>
+<div class="container">
+    <h1 class="pagina-titulo">Editar postagem</h1>
+    <form class="form-card" action="editarPostagem" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="<%= postagem.getId() %>">
+        <div class="mb-3">
+            <label class="form-label" for="titulo">Título</label>
+            <input class="form-control" type="text" id="titulo" name="titulo" maxlength="180" value="<%= postagem.getTitulo() %>" required>
         </div>
-        <div class="campo">
-            <label class="campo__rotulo" for="conteudo">Conteúdo</label>
-            <textarea class="controle" id="conteudo" name="conteudo" rows="10" required>${fn:escapeXml(postagem.conteudo)}</textarea>
+        <div class="mb-3">
+            <label class="form-label" for="conteudo">Conteúdo</label>
+            <textarea class="form-control" id="conteudo" name="conteudo" rows="8" required><%= postagem.getConteudo() %></textarea>
         </div>
-        <div class="campo">
-            <label class="campo__rotulo" for="imagem">Trocar imagem</label>
-            <c:if test="${not empty postagem.imagem}">
-                <div class="imagem-atual">
-                    <img src="${fn:escapeXml(postagem.imagem)}" alt="Imagem atual da postagem">
-                    <p>Imagem atual. Envie outro arquivo para substituir.</p>
-                </div>
-            </c:if>
-            <input class="controle" type="file" id="imagem" name="imagem" accept=".jpg,.jpeg,.png,.gif">
+        <div class="mb-3">
+            <label class="form-label" for="imagem">Trocar imagem</label>
+            <input class="form-control" type="file" id="imagem" name="imagem" accept=".jpg,.jpeg,.png,.gif">
         </div>
-        <div class="acoes">
-            <button class="btn btn--primario" type="submit">Salvar alterações</button>
-            <a class="btn btn--secundario" href="minhasPostagens">Cancelar</a>
-        </div>
+        <button class="btn btn-primary" type="submit">Salvar</button>
+        <a class="btn btn-secondary" href="minhasPostagens">Cancelar</a>
     </form>
 </div>
-
 <jsp:include page="footer.jsp" />
